@@ -13,30 +13,35 @@ end
 wezterm.on(
   'format-tab-title',
   function (tab, tabs, panes, config, hover, max_width)
-    local SOLID_LEFT_ARROW = wezterm.nerdfonts.pl_right_hard_divider
-    local SOLID_RIGHT_ARROW = wezterm.nerdfonts.pl_left_hard_divider
+    -- local SOLID_LEFT_ARROW = wezterm.nerdfonts.pl_right_hard_divider
+    -- local SOLID_RIGHT_ARROW = wezterm.nerdfonts.pl_left_hard_divider
+
+    local SOLID_LEFT_ARROW = ""
+    local SOLID_RIGHT_ARROW = ""
     local edge_background = "#2E343C"
-    local background = "#35A770"
-    local foreground = "#2E343C"
+    local background = "#2E343C"
+    local foreground = "#DCD7BA"
     local edge_foreground = background
     if tab.is_active then
-        background = "#1F5872" 
+        -- background = "#35A770" 
+        background = "#76946A"
         foreground = "#2E343C"
     elseif hover then
-      background = "#1F5872"
+      background = "#DCD7BA"
       foreground = "#2E343C"
     end
-    local title = tab_title(tab)
-    title = wezterm.truncate_right(title, max_width - 2)
+    local title = " " .. tab.tab_index .. ": " .. tab_title(tab) .. " "
+
+
     return {
-      { Background = { Color = edge_background } },
-      { Foreground = { Color = edge_foreground } },
+      { Background = { Color = background } },
+      { Foreground = { Color = foreground } },
       { Text = SOLID_LEFT_ARROW },
       { Background = { Color = background } },
       { Foreground = { Color = foreground } },
       { Text = title },
-      { Background = { Color = edge_background } },
-      { Foreground = { Color = edge_foreground } },
+      { Background = { Color = background } },
+      { Foreground = { Color = foreground } },
       { Text = SOLID_RIGHT_ARROW },
     }
   end
@@ -45,41 +50,25 @@ wezterm.on(
 --- applyColorScheme sets the color scheme of the config
 -- @param config - the config object where settings are stored
 function module.applyColorScheme(config)
-  config.color_scheme = 'Glacier'
+  -- config.color_scheme = 'Glacier'
+  config.color_scheme = 'Kanagawa (Gogh)'
 end
 
 --- applyTabBarConfig configures the tab bar settings
 -- @param config - the config object where settings are stored
 function module.applyTabBarConfig(config)
   config.tab_bar_at_bottom = true
-  -- config.use_fancy_tab_bar = true
-
-  config.colors = {
-    tab_bar = {
-      background = "#BFCBC2",
-      active_tab = {
-        bg_color = "#35A770",
-        fg_color = "#2E343C",
-      },
-      inactive_tab = {
-        bg_color = "#1F5872",
-        fg_color = "#2E343C"
-      },
-      inactive_tab_hover = {
-        bg_color = "#B7C3F3",
-        fg_color = "#2E343C"
-      },
-      new_tab = {
-        bg_color = "#1F5872",
-        fg_color = "#2E343C"
-      },
-      new_tab_hover = {
-        bg_color = "#B7C3F3",
-        fg_color = "#2E343C"
-      }
-    }
-  }
+  config.use_fancy_tab_bar = false
+  config.tab_and_split_indices_are_zero_based = true
 end
 
+function module.windowConfig(config)
+  -- config.window_decorations = "RESIZE"
+end
+
+
+function module.setFontConfig(config)
+  config.font_size = 14
+end
 
 return module
