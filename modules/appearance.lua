@@ -1,4 +1,5 @@
-local wezterm = require("wezterm")
+local wezterm = require "wezterm"
+local colors = require "modules.colors"
 
 local module = {}
 
@@ -66,11 +67,7 @@ function module.windowConfig(config)
   -- config.window_decorations = "RESIZE"
 end
 
-module.colors = {
-  grey = "#2E343C",
-  green = "#76946A",
-  white = "#DCD7BA"
-}
+
 
 function module.setFontConfig(config)
   config.font_size = 14

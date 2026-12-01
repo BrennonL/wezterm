@@ -3,23 +3,24 @@ local colors = require("modules.colors")
 
 local module = {}
 
-wezterm.on("update_status", function(window, _)
-  local leader_symbol = utf8.char(0x1f30a)
+
+
+wezterm.on("update-status", function(window, _)
+  local leader_symbol = utf8.char(0x1f680)
   local prefix = ""
   if window:leader_is_active() then
-    prefix = " " .. leader_symbol
-    -- local solid_left_arrow = wezterm.nerdfonts.pl_right_hard_divider
+    prefix = " " .. leader_symbol .. " "
   end
 
   window:set_left_status(wezterm.format {
     { Background = { Color = colors.red } },
-    { Text = prefix }
+    { Text = prefix },
   })
-
 end)
 
 function module.applyKeyBindings(config)
-  config.leader = { key = "q", mods = "ALT", timeout_milliseconds = 2000 }
+  -- ! If computer doesn't have left alt, need to change this
+  config.leader = { key = "RightAlt", mods = "", timeout_milliseconds = 2000 }
 
   config.keys = {
     {
