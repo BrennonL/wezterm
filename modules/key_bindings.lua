@@ -23,11 +23,66 @@ function module.applyKeyBindings(config)
   config.leader = { key = "RightAlt", mods = "", timeout_milliseconds = 2000 }
 
   config.keys = {
-    {
-      key = 'w',
+    { -- Close current tab
+      key = 'q',
       mods = 'LEADER',
       action = wezterm.action.CloseCurrentTab {confirm = true}
-    }
+    },
+    { -- Delete current pane
+      key = 'x',
+      mods = 'LEADER',
+      action = wezterm.action.CloseCurrentPane {confirm = true}
+    },
+    { -- Add new tab
+      key = 'n',
+      mods = 'LEADER',
+      action = wezterm.action.SpawnTab "CurrentPaneDomain"
+    },
+    { -- Go to right tab
+      key = "f",
+      mods = "LEADER",
+      action = wezterm.action.ActivateTabRelative(1)
+    },
+    { -- Go to left tab
+      key = "a",
+      mods = "LEADER",
+      action = wezterm.action.ActivateTabRelative(-1)
+    },
+    { -- Add new window
+      key = "w",
+      mods = "LEADER",
+      action = wezterm.action.SpawnWindow
+    },
+    { -- Horizontal split
+      key = "\\",
+      mods = "LEADER",
+      action = wezterm.action.SplitHorizontal { domain = "CurrentPaneDomain" }
+    },
+    { -- Vertical split
+      key = "-",
+      mods = "LEADER",
+      action = wezterm.action.SplitVertical { domain = "CurrentPaneDomain" }
+    },
+    { -- Activate pane left
+      key = "j",
+      mods = "LEADER",
+      action = wezterm.action.ActivatePaneDirection "Left"
+    },
+    { -- Activate pane right
+      key = "k",
+      mods = "LEADER",
+      action = wezterm.action.ActivatePaneDirection "Right"
+    },
+    { -- Activate pane up
+      key = "h",
+      mods = "LEADER",
+      action = wezterm.action.ActivatePaneDirection "Up"
+    },
+    { -- Activate pane down
+      key = "l",
+      mods = "LEADER",
+      action = wezterm.action.ActivatePaneDirection "Down"
+    },
   }
 end
 
