@@ -1,6 +1,7 @@
 module = {}
 
-
+-- Kanagawa color scheme
+-- URL: 
 module.grey = "#2E343C"
 module.green = "#76946A"
 module.white = "#DCD7BA"

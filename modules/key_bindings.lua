@@ -83,6 +83,26 @@ function module.applyKeyBindings(config)
       mods = "LEADER",
       action = wezterm.action.ActivatePaneDirection "Down"
     },
+    { -- Adjust pane left
+      key = "LeftArrow",
+      mods = "LEADER",
+      action = wezterm.action.AdjustPaneSize { "Left", 5 }
+    },
+    { -- Adjust pane right
+      key = "RightArrow",
+      mods = "LEADER",
+      action = wezterm.action.AdjustPaneSize { "Right", 5 }
+    },
+    { -- Adjust pane up
+      key = "UpArrow",
+      mods = "LEADER",
+      action = wezterm.action.AdjustPaneSize { "Up", 5 }
+    },
+    { -- Adjust pane left
+      key = "DownArrow",
+      mods = "LEADER",
+      action = wezterm.action.AdjustPaneSize { "Down", 5 }
+    },
   }
 end
 
