@@ -11,7 +11,7 @@ if wezterm.config_builder then
 end
 
 if myOS == "Windows" then
-    config.default_domain = "WSL:Fedora"
+    config.default_domain = "WSL:FedoraLinux-45"
 end
 
 -- Apply configurations
