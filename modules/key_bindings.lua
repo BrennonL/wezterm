@@ -21,6 +21,7 @@ end)
 function module.applyKeyBindings(config)
   -- ! If computer doesn't have left alt, need to change this
   config.leader = { key = "RightAlt", mods = "", timeout_milliseconds = 2000 }
+  config.leader = (key = "a", mods = "ALT", timeout_milliseconds = 2000 } -- ! This is if your machine doesn't support the alt button being leader.
 
   config.keys = {
     { -- Close current tab
