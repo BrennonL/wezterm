@@ -21,7 +21,7 @@ end)
 function module.applyKeyBindings(config, myOS)
   -- ! If computer doesn't have left alt, need to change this
   if (myOS == "Windows") then
-    config.leader = (key = "'", mods = "ALT", timeout_milliseconds = 2000 } -- ! This is if your machine doesn't support the alt button being leader.
+    config.leader = { key = "'", mods = "ALT", timeout_milliseconds = 2000 } -- ! This is if your machine doesn't support the alt button being leader.
   else
     config.leader = { key = "RightAlt", mods = "", timeout_milliseconds = 2000 }
   end
