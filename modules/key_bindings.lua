@@ -31,6 +31,11 @@ function module.applyKeyBindings(config, myOS)
       mods = 'LEADER',
       action = wezterm.action.CloseCurrentTab {confirm = true}
     },
+    {
+      key = "v",
+      mods = "CTRL",
+      action = wezterm.action.PastForm "Clipboard"	
+    },
     { -- Delete current pane
       key = 'x',
       mods = 'LEADER',
