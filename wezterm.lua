@@ -20,6 +20,6 @@ view.applyColorScheme(config)
 view.applyTabBarConfig(config)
 -- view.windowConfig(config)
 view.setFontConfig(config)
-keys.applyKeyBindings(config)
+keys.applyKeyBindings(config, myOS)
 
 return config
