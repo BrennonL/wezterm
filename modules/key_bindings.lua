@@ -18,11 +18,13 @@ wezterm.on("update-status", function(window, _)
   })
 end)
 
-function module.applyKeyBindings(config)
+function module.applyKeyBindings(config, myOS)
   -- ! If computer doesn't have left alt, need to change this
-  config.leader = { key = "RightAlt", mods = "", timeout_milliseconds = 2000 }
-  config.leader = (key = "a", mods = "ALT", timeout_milliseconds = 2000 } -- ! This is if your machine doesn't support the alt button being leader.
-
+  if (myOS == "Windows") then
+    config.leader = (key = "'", mods = "ALT", timeout_milliseconds = 2000 } -- ! This is if your machine doesn't support the alt button being leader.
+  else
+    config.leader = { key = "RightAlt", mods = "", timeout_milliseconds = 2000 }
+  end
   config.keys = {
     { -- Close current tab
       key = 'q',
