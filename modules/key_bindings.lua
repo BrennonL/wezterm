@@ -31,15 +31,20 @@ function module.applyKeyBindings(config, myOS)
       mods = 'LEADER',
       action = wezterm.action.CloseCurrentTab {confirm = true}
     },
-    {
+    { -- Paste
       key = "v",
       mods = "CTRL",
-      action = wezterm.action.PastForm "Clipboard"	
+      action = wezterm.action.PasteFrom "Clipboard"	
+    },
+    { -- Copy
+      key = "c",
+      mods = "CTRL",
+      action = wezterm.action.CopyTo "ClipboardAndPrimarySelection"    
     },
     { -- Delete current pane
       key = 'x',
       mods = 'LEADER',
-      action = wezterm.action.CloseCurrentPane {confirm = true}
+      action = wezterm.action.CloseCurrentPane {confirm = false}
     },
     { -- Add new tab
       key = 'n',
