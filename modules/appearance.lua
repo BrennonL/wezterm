@@ -64,7 +64,7 @@ function module.applyTabBarConfig(config)
 end
 
 function module.windowConfig(config)
-  -- config.window_decorations = "RESIZE"
+  config.window_decorations = "RESIZE"
 end
 
 

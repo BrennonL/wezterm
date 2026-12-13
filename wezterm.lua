@@ -19,7 +19,7 @@ config.automatically_reload_config = true
 config.window_close_confirmation = "NeverPrompt"
 view.applyColorScheme(config)
 view.applyTabBarConfig(config)
--- view.windowConfig(config)
+view.windowConfig(config)
 view.setFontConfig(config)
 keys.applyKeyBindings(config, myOS)
 
